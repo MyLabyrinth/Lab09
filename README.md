@@ -1,30 +1,35 @@
-# Lab 09
+# Lab 10
 
 ## Recap: Lab (Github) Workflow 📄 - How to Work on Labs
 
 Follow these steps for every lab carefully to access, complete, and submit your assignment.
 
 1.  **Accept the Assignment**
-
     - Open the Lab Assignment Link the professor provided.
-    - Click **"Accept the assignment"**. This will create your personal assignment repository on GitHub under the `OOP-Fall-2025` organization.
-    - You'll be taken to your repository page. Verify that the URL looks like `github.com/OOP-Fall-2025/lab-number-yourusername`.
+    - Click **"Accept the assignment"**. This will create your personal assignment repository on GitHub under the `CS122-OOP-Spring-2026` organization.
+    - You'll be taken to your repository page. Verify that the URL looks like `github.com/CS122-OOP-Spring-2026/lab-number-yourusername`.
 
 2.  **Clone the Repository to Your Computer**
+    - On your repository page, click the blue **`<> Code`** button and **copy the repository URL**.
 
-    - On your repository page, click the blue **`<> Code`** button.
-    - In the dropdown menu, choose **"Open with GitHub Desktop"**.
-    - GitHub Desktop will launch. Choose a preferred local folder on your computer to save the project and click **"Clone"**.
+    > ⚠️ **Heads up!** The **"Open with GitHub Desktop"** button in the browser doesn't always work — it may do nothing or throw an error. **Use the steps below instead**, which clone from directly inside the GitHub Desktop app. This is the more reliable method.
+
+    **Clone from inside GitHub Desktop (recommended):**
+    - Open **GitHub Desktop** on your computer.
+    - In the top menu, click **File → Clone Repository...**
+    - Click the **"URL"** tab.
+    - Paste the repository URL you copied from GitHub.
+    - Choose a preferred local folder on your computer to save the project.
+    - Click **"Clone"**.
+
     - If asked "How are you planning on using this fork?", select **"For my own purpose"** and continue.
 
 3.  **Open in VS Code and Start Coding**
-
     - In GitHub Desktop, ensure the "Current repository" is the one for this lab.
     - Click the **"Open in Visual Studio Code"** button.
-    - VS Code will open the project folder. You can now begin writing your solutions in the `Lab09.java` file.
+    - VS Code will open the project folder. You can now begin writing your solutions in the `Lab10.java` file.
 
 4.  **Save and Submit Your Work**
-
     - **Commit (Save) Changes**: As you work, save your file in VS Code (`Ctrl+S` or `Cmd+S`). To record your progress, go to the **Source Control** tab (the fork icon) on the left sidebar in VS Code. Type a descriptive message in the message box (e.g., "Finished Task 1 and 2") and click **"Commit"**. You must enter a message.
     - **Push (Submit) to GitHub**: When you are finished with the lab or want to back up your work, go back to GitHub Desktop. Click the **"Push origin"** button at the top of the window. This sends your committed changes from your computer to your GitHub repository online.
 
@@ -34,7 +39,7 @@ Follow these steps for every lab carefully to access, complete, and submit your 
 
 ---
 
-## Lab 09 Tasks
+## Lab 10 Tasks
 
 ### Data Structures & Organization
 
@@ -123,89 +128,83 @@ Max Double Price: 1.7976931348623157E308
 
 **(There's more...)**
 
-_Organize your collection_
+_Do the math — the really, really big math_
 
-## Task 2: Playlist Power Hour
+## Task 2: Galactic Bank
 
-**Topics Covered:** Packages (java.util, java.time, java.util.logging, java.security)
+**Topics Covered:** Packages (java.math — BigInteger & BigDecimal)
 
-**What This Task Practices:** You'll import and use multiple packages to create a music playlist manager with ArrayLists, date/time handling, logging, and random selection—showing how Java's built-in packages make complex tasks simple!
+**What This Task Practices:** You'll import and use `java.math` to handle numbers that are way too large or too precise for regular `int` and `double`. You'll practice constructing BigInteger and BigDecimal objects, calling their arithmetic methods, and comparing values — exactly like financial or scientific applications do in the real world!
 
-You will work entirely in Main, but use multiple packages.
+You will work entirely in Main.
 
 ### Required Imports (add these at the top)
 
 ```java
-import java.util.ArrayList;
-import java.util.Scanner;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.logging.Logger;
-import java.util.logging.Level;
-import java.security.SecureRandom;
+import java.math.BigInteger;
+import java.math.BigDecimal;
 ```
 
 ### Main
 
-**Part 1: Create and Display Playlist with java.util.ArrayList**
+**Part 1: BigInteger — Galaxy-Scale Population**
 
-- Create an `ArrayList<String>` called `playlist`
-- Ask the user how many songs they want to add
-- Loop and ask for each song name, add to playlist using `.add()`
-- Print `"--- Your Playlist ---"`
-- Loop through playlist and print each song with its index number (1, 2, 3, etc.)
+- Print `"--- Galactic Population Calculator ---"`
+- Create two `BigInteger` values representing the populations of two planets:
+  - `BigInteger planet1 = new BigInteger("9876543210987654321");`
+  - `BigInteger planet2 = new BigInteger("1234567890123456789");`
+- Print `"Planet 1 population: "` + `planet1`
+- Print `"Planet 2 population: "` + `planet2`
+- Use `.add()` to calculate the total combined population and store it in a `BigInteger` called `totalPopulation`
+- Print `"Combined population: "` + `totalPopulation`
 
-**Part 2: Timestamp with java.time**
+**Part 2: BigDecimal — Precise Fuel Cost**
 
-- Print `"\n--- Playlist Timestamp ---"`
-- Create a `LocalDateTime` object: `LocalDateTime currentTime = LocalDateTime.now();`
-- Create a `DateTimeFormatter`: `DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");`
-- Format and print: `"Created at: "` + `currentTime.format(formatter)`
+- Print `"\n--- Fuel Cost Calculator ---"`
+- Create two `BigDecimal` values:
+  - `BigDecimal fuelPricePerLiter = new BigDecimal("3.141592653589793");`
+  - `BigDecimal litersNeeded = new BigDecimal("9999999.99");`
+- Print `"Fuel price per liter: $"` + `fuelPricePerLiter`
+- Print `"Liters needed: "` + `litersNeeded`
+- Use `.multiply()` to calculate total fuel cost and store it in a `BigDecimal` called `totalCost`
+- Print `"Total fuel cost: $"` + `totalCost`
 
-**Part 3: Logging with java.util.logging**
+**Part 3: BigInteger Comparison**
 
-- Print `"\n--- Activity Log ---"`
-- Create a Logger: `Logger logger = Logger.getLogger("PlaylistLogger");`
-- Log an info message: `logger.log(Level.INFO, "Playlist created with " + playlist.size() + " songs");`
-- Log a warning: `logger.log(Level.WARNING, "Remember to save your playlist!");`
+- Print `"\n--- Population Comparison ---"`
+- Use `planet1.compareTo(planet2)` to compare the two populations:
+  - If result is positive: print `"Planet 1 has a larger population."`
+  - If result is negative: print `"Planet 2 has a larger population."`
+  - If result is zero: print `"Both planets have equal populations."`
 
-**Part 4: Random Song Picker with java.security.SecureRandom**
+**Part 4: BigDecimal Arithmetic**
 
-- Print `"\n--- Random Song Pick ---"`
-- Create a `SecureRandom` object: `SecureRandom random = new SecureRandom();`
-- Generate a random index: `int randomIndex = random.nextInt(playlist.size());`
-- Print `"Now playing: "` + the song at randomIndex
+- Print `"\n--- Budget Report ---"`
+- Create a `BigDecimal` called `budget` with value `"50000000.00"`
+- Use `.subtract()` to calculate how much budget remains after the fuel cost: `budget.subtract(totalCost)`
+- Store the result in a `BigDecimal` called `remainingBudget`
+- Print `"Starting budget: $"` + `budget`
+- Print `"Remaining after fuel: $"` + `remainingBudget`
 
 ### Example Output
 
 ```
-How many songs? 4
+--- Galactic Population Calculator ---
+Planet 1 population: 9876543210987654321
+Planet 2 population: 1234567890123456789
+Combined population: 11111111101111111110
 
-Song 1: Bohemian Rhapsody
+--- Fuel Cost Calculator ---
+Fuel price per liter: $3.141592653589793
+Liters needed: 9999999.99
+Total fuel cost: $31415926.504486176410007
 
-Song 2: Stairway to Heaven
+--- Population Comparison ---
+Planet 1 has a larger population.
 
-Song 3: Hotel California
-
-Song 4: Sweet Child O' Mine
-
---- Your Playlist ---
-1. Bohemian Rhapsody
-2. Stairway to Heaven
-3. Hotel California
-4. Sweet Child O' Mine
-
---- Playlist Timestamp ---
-Created at: 2025-10-08 14:30:22
-
---- Activity Log ---
-Oct 08, 2025 2:30:22 PM Main main
-INFO: Playlist created with 4 songs
-Oct 08, 2025 2:30:22 PM Main main
-WARNING: Remember to save your playlist!
-
---- Random Song Pick ---
-Now playing: Hotel California
+--- Budget Report ---
+Starting budget: $50000000.00
+Remaining after fuel: $18584073.495513823589993
 ```
 
 ---
@@ -214,7 +213,7 @@ Now playing: Hotel California
 
 - **POJOs**: Private fields, public getters/setters, default constructor, encapsulation
 - **Wrapper Classes**: Integer and Double types, Integer.parseInt(), compareTo() method, MAX_VALUE static field
-- **Packages**: Importing from java.util (ArrayList, Scanner), java.time (LocalDateTime, DateTimeFormatter), java.util.logging (Logger, Level), java.security (SecureRandom)
+- **Packages**: Importing from java.math (BigInteger, BigDecimal), using arithmetic methods (add, subtract, multiply), compareTo() on big number types
 
 ---
 
